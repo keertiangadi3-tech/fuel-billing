@@ -1,7 +1,16 @@
-from fuel import calculate_fuel_cost
-def test_petrol_cost():
-    assert calculate_fuel_cost(10, 100) == 1000
-def test_diesel_cost():
-    assert calculate_fuel_cost(20, 90) == 1800
-def test_fuel_cost():
-    assert calculate_fuel_cost(5, 100) == 500
+from fuel import calculate_bill
+def test_no_discount():
+    total, discount, final = calculate_bill(10, 100)
+    assert total == 1000
+    assert discount == 0
+    assert final == 1000
+def test_discount():
+    total, discount, final = calculate_bill(25, 100)
+    assert total == 2500
+    assert discount == 125
+    assert final == 2375
+def test_exact_2000():
+    total, discount, final = calculate_bill(20, 100)
+    assert total == 2000
+    assert discount == 0
+    assert final == 2000
